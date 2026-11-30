@@ -235,6 +235,7 @@ section.s.tint{background:var(--paper2)}
 .tcard .tx{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tcard h3{font-size:22px;line-height:1.2}
 .tcard .sub{font-family:var(--display);font-style:italic;color:var(--crimson);font-size:17px}
+.tcard .desc{font-family:var(--body);font-style:normal;color:var(--ink2);font-size:15.5px;line-height:1.6}
 .tcard .ext{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(246,241,231,.92);display:grid;place-items:center;color:var(--crimson);opacity:0;transform:scale(.6);transition:all .4s var(--ease)}
 .tcard:hover .ext{opacity:1;transform:none}
 .tcard .ext svg{width:14px;height:14px}
