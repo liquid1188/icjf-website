@@ -353,6 +353,12 @@ async function home(){
   let synT='',synD='';{const sh=$$('h2',pcd).find(h=>/synod/i.test(h.textContent));
     if(sh){synT=sh.textContent.trim();let n=sh.nextElementSibling;while(n&&n.tagName!=='H2'){if(/^\s*Description:/.test(n.textContent)){synD=n.textContent.replace(/^\s*Description:\s*/,'').trim();break}n=n.nextElementSibling}}
     if(synD.length>230)synD=synD.slice(0,synD.lastIndexOf(' ',220))+'…'}
+  let synFeat=null;{const sh=$$('h2',pcd).find(h=>/synod/i.test(h.textContent));let n=sh&&sh.nextElementSibling,lab='',id=null;
+    while(n&&n.tagName!=='H2'&&!id){if(!lab&&/^\s*1\.\s*\(/.test(n.textContent))lab=n.textContent.trim();if(lab){const a=n.querySelector&&n.querySelector('a[href*="youtu"]');id=a&&ytId(a.href)}n=n.nextElementSibling}
+    if(id){const m=lab.match(/^\s*1\.\s*\(([^)]*)\)\s*:?\s*(.*)$/s);synFeat={id,head:'Episode 1 ('+(m?m[1]:'')+'):',text:(m?m[2]:lab).split(/(?<=\?)\s/)[0].trim(),label:lab}}}
+  const shortD=t=>{t=(t||'').replace(/^\s*Description:\s*/,'').trim();return t.length>230?t.slice(0,t.lastIndexOf(' ',220))+'…':t};
+  const vidH=f=>f?(CAN_EMBED?player(f.id,f.label):`<a class="vid" href="https://www.youtube.com/watch?v=${f.id}" target="_blank" rel="noopener"><span class="pl"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></span><span class="lab">Watch on YouTube</span></a>`):'';
+  const podC=(f,title,desc,i)=>`<article class="podc rv d${i+1}"><figure class="podvid">${vidH(f)}</figure><h3>${esc(title)}</h3>${desc?`<p>${esc(desc)}</p>`:''}${f?`<p class="ep"><b>${esc(f.head)}</b> ${esc(f.text)}</p>`:''}<a class="go" href="#podcast-series">All episodes ${ICON.arrow}</a></article>`;
   // featured episode: Podcast 5, with the Forum's Executive Director
   let feat=null;{const ep=pps.find(p=>/^\s*Podcast 5\b/.test(p.textContent));
     if(ep){let n=ep.nextElementSibling,id=null;while(n&&!id&&!/^\s*Podcast \d/.test(n.textContent)){const a=n.querySelector&&n.querySelector('a[href]');id=a&&ytId(a.href);n=n.nextElementSibling}
@@ -394,18 +400,13 @@ async function home(){
   </div></section>
 
   <section class="s dark pod"><div class="wrap">
-    <div class="podgrid">
-      <div class="podcopy">
-        <div class="cospon rv"><span>Co-sponsored by</span><a href="https://enroutebooksandmedia.com/" target="_blank" rel="noopener"><img src="img/enroute-wordmark.webp" alt="En Route Books &amp; Media" width="800" height="166"></a><i></i><img class="sl" src="${HERO.sealSmall}" alt="International Catholic Jurists Forum"></div>
-        <h2 class="h-m rv d1">${esc(pcTitle.replace(/\s*\(as of[^)]*\)\s*$/,''))}</h2>
-        ${pcDesc?`<p class="rv d2">${pcDesc}</p>`:''}
-        ${pcBy?`<p class="by rv d2">${pcBy}</p>`:''}
-        ${synT?`<a class="pod2 rv d3" href="#podcast-series"><span class="k">Also from the Forum</span><b>${esc(synT)}</b>${synD?`<span class="d">${esc(synD)}</span>`:''}<span class="go">Listen ${ICON.arrow}</span></a>`:''}
-        <div class="rv d3" style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn gold" href="#podcast-series">All podcasts ${ICON.arrow}</a></div>
-      </div>
-      <figure class="podvid rv d2">${feat?(CAN_EMBED?player(feat.id,feat.label):`<a class="vid" href="https://www.youtube.com/watch?v=${feat.id}" target="_blank" rel="noopener"><span class="pl"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></span><span class="lab">Watch on YouTube</span></a>`):''}
-        ${feat?`<figcaption><b>${esc(feat.head)}</b> ${esc(feat.text)}</figcaption>`:''}</figure>
+    <div class="podhead">
+      <div class="cospon rv"><span>Co-sponsored by</span><a href="https://enroutebooksandmedia.com/" target="_blank" rel="noopener"><img src="img/enroute-wordmark.webp" alt="En Route Books &amp; Media" width="800" height="166"></a><i></i><img class="sl" src="${HERO.sealSmall}" alt="International Catholic Jurists Forum"></div>
+      <h2 class="h-l rv d1">Podcast Series</h2>
+      ${pcBy?`<p class="by rv d2">${pcBy}</p>`:''}
     </div>
+    <div class="podpair">${podC(feat,pcTitle.replace(/\s*\(as of[^)]*\)\s*$/,''),shortD(pcd.querySelector('p')&&(pps.find(p=>/^\s*Description:/.test(p.textContent))||{}).textContent),0)}${synT?podC(synFeat,synT,synD,1):''}</div>
+    <div class="rv" style="margin-top:44px;text-align:center"><a class="btn gold" href="#podcast-series">All podcasts ${ICON.arrow}</a></div>
   </div></section>
 
   <section class="s tint wall bks"><div class="wrap">

@@ -733,10 +733,17 @@ html.dv .dvrow{display:block}
   footer.ft li a{font-size:17px}
   footer.ft li{margin-bottom:6px}
 }
-/* Dec 3, 2026: second podcast series card on the homepage */
-.pod .pod2{display:block;margin:30px 0 0;padding:20px 22px;border:1px solid rgba(214,184,120,.45);text-decoration:none;color:var(--paper);transition:border-color .3s,background .3s}
-.pod .pod2:hover{border-color:var(--gold2);background:rgba(214,184,120,.06)}
-.pod .pod2 .k{display:block;font-family:var(--lap);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
-.pod .pod2 b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.25;margin-bottom:8px}
-.pod .pod2 .d{display:block;font-size:16px;line-height:1.5;color:rgba(246,241,231,.72)}
-.pod .pod2 .go{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;letter-spacing:.08em;color:var(--gold2)}
+/* Dec 3, 2026: two equal podcast series cards on the homepage */
+.pod .podhead{text-align:center;max-width:760px;margin:0 auto 46px}
+.pod .podhead .cospon{justify-content:center}
+.pod .podhead h2{margin:22px 0 10px}
+.pod .podhead p.by{font-family:var(--display);font-style:italic;font-size:20px;color:var(--gold2);margin:0}
+.pod .podpair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.pod .podc{display:flex;flex-direction:column}
+.pod .podc .podvid{margin:0 0 26px}
+.pod .podc h3{font-family:var(--display);font-weight:400;font-size:clamp(23px,2.2vw,28px);line-height:1.2;color:var(--paper);margin:0 0 12px;text-wrap:balance}
+.pod .podc p{color:rgba(246,241,231,.75);font-size:16.5px;line-height:1.55;margin:0 0 12px}
+.pod .podc p.ep b{font-family:var(--display);font-style:italic;font-weight:400;color:var(--gold2)}
+.pod .podc .go{margin-top:6px;display:inline-flex;align-items:center;gap:8px;color:var(--gold2);text-decoration:none;font-size:14px;letter-spacing:.08em}
+@media (max-width:860px){.pod .podpair{grid-template-columns:1fr;gap:56px}}
+.pod .podc .podvid{order:0;margin:0 0 30px}
