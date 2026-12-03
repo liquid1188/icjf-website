@@ -353,9 +353,12 @@ async function home(){
   let synT='',synD='';{const sh=$$('h2',pcd).find(h=>/synod/i.test(h.textContent));
     if(sh){synT=sh.textContent.trim();let n=sh.nextElementSibling;while(n&&n.tagName!=='H2'){if(/^\s*Description:/.test(n.textContent)){synD=n.textContent.replace(/^\s*Description:\s*/,'').trim();break}n=n.nextElementSibling}}
     if(synD.length>230)synD=synD.slice(0,synD.lastIndexOf(' ',220))+'…'}
-  let synFeat=null;{const sh=$$('h2',pcd).find(h=>/synod/i.test(h.textContent));let n=sh&&sh.nextElementSibling,lab='',id=null;
-    while(n&&n.tagName!=='H2'&&!id){if(!lab&&/^\s*1\.\s*\(/.test(n.textContent))lab=n.textContent.trim();if(lab){const a=n.querySelector&&n.querySelector('a[href*="youtu"]');id=a&&ytId(a.href)}n=n.nextElementSibling}
-    if(id){const m=lab.match(/^\s*1\.\s*\(([^)]*)\)\s*:?\s*(.*)$/s);synFeat={id,head:'Episode 1 ('+(m?m[1]:'')+'):',text:(m?m[2]:lab).split(/(?<=\?)\s/)[0].trim(),label:lab}}}
+  // first episode of a series: its label and its first YouTube link
+  const firstEp=h=>{let n=h&&h.nextElementSibling,lab='',id=null;
+    while(n&&n.tagName!=='H2'&&!id){if(!lab&&/^\s*(Podcast\s+1\b|1\.)\s*:?\s*\(/.test(n.textContent))lab=n.textContent.trim();if(lab){const a=n.querySelector&&n.querySelector('a[href*="youtu"]');id=a&&ytId(a.href)}n=n.nextElementSibling}
+    if(!id)return null;const m=lab.match(/^\s*(?:Podcast\s+1|1\.)\s*:?\s*\(([^)]*)\)\s*:?\s*(.*)$/s);
+    return {id,head:'Episode 1 ('+(m?m[1].trim():'')+'):',text:(m?m[2]:lab).split(/(?<=[?.])\s/)[0].trim(),label:lab}};
+  const h2all=$$('h2',pcd);const synFeat=firstEp(h2all.find(h=>/synod/i.test(h.textContent)));const docFeat=firstEp(h2all[0])||feat;
   const shortD=t=>{t=(t||'').replace(/^\s*Description:\s*/,'').trim();return t.length>230?t.slice(0,t.lastIndexOf(' ',220))+'…':t};
   const vidH=f=>f?(CAN_EMBED?player(f.id,f.label):`<a class="vid" href="https://www.youtube.com/watch?v=${f.id}" target="_blank" rel="noopener"><span class="pl"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></span><span class="lab">Watch on YouTube</span></a>`):'';
   const podC=(f,title,desc,i)=>`<article class="podc rv d${i+1}"><figure class="podvid">${vidH(f)}</figure><h3>${esc(title)}</h3>${desc?`<p>${esc(desc)}</p>`:''}${f?`<p class="ep"><b>${esc(f.head)}</b> ${esc(f.text)}</p>`:''}<a class="go" href="#podcast-series">All episodes ${ICON.arrow}</a></article>`;
@@ -405,7 +408,7 @@ async function home(){
       <h2 class="h-l rv d1">Podcast Series</h2>
       ${pcBy?`<p class="by rv d2">${pcBy}</p>`:''}
     </div>
-    <div class="podpair">${podC(feat,pcTitle.replace(/\s*\(as of[^)]*\)\s*$/,''),shortD(pcd.querySelector('p')&&(pps.find(p=>/^\s*Description:/.test(p.textContent))||{}).textContent),0)}${synT?podC(synFeat,synT,synD,1):''}</div>
+    <div class="podpair">${podC(docFeat,pcTitle.replace(/\s*\(as of[^)]*\)\s*$/,''),shortD(pcd.querySelector('p')&&(pps.find(p=>/^\s*Description:/.test(p.textContent))||{}).textContent),0)}${synT?podC(synFeat,synT,synD,1):''}</div>
     <div class="rv" style="margin-top:44px;text-align:center"><a class="btn gold" href="#podcast-series">All podcasts ${ICON.arrow}</a></div>
   </div></section>
 
