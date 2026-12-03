@@ -498,13 +498,13 @@ async function generic(s){
     if(p.html&&p.html.replace(/<hr\/?>|\s/g,'').length)body+=`<div class="prose" style="margin-bottom:50px">${p.html}</div>`;
     p.sections.forEach((sec,si)=>{
       if(isPeople){
-        body+=`<div style="margin-bottom:90px"><div class="shead"><div><h2 class="h-l rv">${esc(sec.heading)}</h2></div>${si?`<label class="pfilter rv">${ICON.search}<input placeholder="Find an advisor" data-filter></label>`:''}</div><div class="people${si?'':' lead'}">${sec.cards.map(personCard).join('')}</div></div>`;
+        body+=`<div style="margin-bottom:90px"${si?' id="advisors"':''}><div class="shead"><div><h2 class="h-l rv">${esc(sec.heading)}</h2></div>${si?`<label class="pfilter rv">${ICON.search}<input placeholder="Find an advisor" data-filter></label>`:(p.sections.length>1?`<button type="button" class="more tolink rv" data-jump="advisors">See our Advisors <span aria-hidden="true">↓</span></button>`:'')}</div><div class="people${si?'':' lead'}">${sec.cards.map(personCard).join('')}</div></div>`;
       }else{
         body+=`${sec.heading?`<h2 class="h-m rv" style="margin:40px 0 30px">${esc(sec.heading)}</h2>`:''}<div class="grid-cards${isBooks?' cover':''}">${sec.cards.map(cardHTML).join('')}</div>`;
       }
     });
     V.innerHTML=phead(p.title,{crumbs})+`<section class="s"><div class="wrap">${body}</div></section>`;
-    const fi=$('[data-filter]');if(fi)fi.oninput=()=>{const q=fi.value.toLowerCase();$$('.people:not(.lead) .person').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'':'none')};
+    $$('[data-jump]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});const fi=$('[data-filter]');if(fi)fi.oninput=()=>{const q=fi.value.toLowerCase();$$('.people:not(.lead) .person').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'':'none')};
     return;
   }
   if(s==='contact')return contact(p);

@@ -759,3 +759,9 @@ html.dv .dvrow{display:block}
   .people.lead .person h3{font-size:15px;margin-top:10px}
   .people.lead .person .role{font-size:13.5px;line-height:1.3}
 }
+
+/* Who We Are: jump from Executive Team to Advisors (Dec 3, 2026) */
+#advisors{scroll-margin-top:110px}
+button.more{background:none;border:0;border-bottom:1px solid rgba(140,28,37,.3);padding:0 0 2px;cursor:pointer}
+.more.tolink{font-size:22px}
+
