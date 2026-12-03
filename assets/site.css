@@ -747,3 +747,15 @@ html.dv .dvrow{display:block}
 .pod .podc .go{margin-top:6px;display:inline-flex;align-items:center;gap:8px;color:var(--gold2);text-decoration:none;font-size:14px;letter-spacing:.08em}
 @media (max-width:860px){.pod .podpair{grid-template-columns:1fr;gap:56px}}
 .pod .podc .podvid{order:0;margin:0 0 30px}
+
+/* homepage team: 3 across then 2 centered on tablet and phone (Dec 3, 2026) */
+@media (max-width:1100px){
+  .people.lead{display:flex;flex-wrap:wrap;justify-content:center;column-gap:24px}
+  .people.lead>.person{flex:0 0 calc((100% - 48px)/3)}
+}
+@media (max-width:520px){
+  .people.lead{column-gap:12px;row-gap:20px}
+  .people.lead>.person{flex-basis:calc((100% - 24px)/3)}
+  .people.lead .person h3{font-size:15px;margin-top:10px}
+  .people.lead .person .role{font-size:13.5px;line-height:1.3}
+}
