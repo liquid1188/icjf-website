@@ -349,6 +349,10 @@ async function home(){
   const pcd=D.parseFromString(pc.html,'text/html').body;const pcTitle=$('h2',pcd)?.textContent||'';
   const pps=$$('p',pcd);const pcDesc=(pps.find(p=>/^\s*Description:/.test(p.textContent))||{}).innerHTML||'';
   const pcBy=(pps.find(p=>/^\s*Interviews conducted by/.test(p.textContent))||{}).textContent||'';
+  // second series (Synods and Synodality) shown alongside the featured one
+  let synT='',synD='';{const sh=$$('h2',pcd).find(h=>/synod/i.test(h.textContent));
+    if(sh){synT=sh.textContent.trim();let n=sh.nextElementSibling;while(n&&n.tagName!=='H2'){if(/^\s*Description:/.test(n.textContent)){synD=n.textContent.replace(/^\s*Description:\s*/,'').trim();break}n=n.nextElementSibling}}
+    if(synD.length>230)synD=synD.slice(0,synD.lastIndexOf(' ',220))+'…'}
   // featured episode: Podcast 5, with the Forum's Executive Director
   let feat=null;{const ep=pps.find(p=>/^\s*Podcast 5\b/.test(p.textContent));
     if(ep){let n=ep.nextElementSibling,id=null;while(n&&!id&&!/^\s*Podcast \d/.test(n.textContent)){const a=n.querySelector&&n.querySelector('a[href]');id=a&&ytId(a.href);n=n.nextElementSibling}
@@ -389,6 +393,21 @@ async function home(){
     <div class="projects">${(pr.sections[0]?.cards||[]).map((c,i)=>{const m=c.title.match(/^(.*?):\s*(.*)$/);return `<a class="pcard rv d${i}" href="${esc(c.href)}"><img src="${c.img}" alt=""><div class="cap"><h3>${esc(m?m[1]:c.title)}${m?`<em>${esc(m[2])}</em>`:''}</h3></div></a>`}).join('')}</div>
   </div></section>
 
+  <section class="s dark pod"><div class="wrap">
+    <div class="podgrid">
+      <div class="podcopy">
+        <div class="cospon rv"><span>Co-sponsored by</span><a href="https://enroutebooksandmedia.com/" target="_blank" rel="noopener"><img src="img/enroute-wordmark.webp" alt="En Route Books &amp; Media" width="800" height="166"></a><i></i><img class="sl" src="${HERO.sealSmall}" alt="International Catholic Jurists Forum"></div>
+        <h2 class="h-m rv d1">${esc(pcTitle.replace(/\s*\(as of[^)]*\)\s*$/,''))}</h2>
+        ${pcDesc?`<p class="rv d2">${pcDesc}</p>`:''}
+        ${pcBy?`<p class="by rv d2">${pcBy}</p>`:''}
+        ${synT?`<a class="pod2 rv d3" href="#podcast-series"><span class="k">Also from the Forum</span><b>${esc(synT)}</b>${synD?`<span class="d">${esc(synD)}</span>`:''}<span class="go">Listen ${ICON.arrow}</span></a>`:''}
+        <div class="rv d3" style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn gold" href="#podcast-series">All podcasts ${ICON.arrow}</a></div>
+      </div>
+      <figure class="podvid rv d2">${feat?(CAN_EMBED?player(feat.id,feat.label):`<a class="vid" href="https://www.youtube.com/watch?v=${feat.id}" target="_blank" rel="noopener"><span class="pl"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></span><span class="lab">Watch on YouTube</span></a>`):''}
+        ${feat?`<figcaption><b>${esc(feat.head)}</b> ${esc(feat.text)}</figcaption>`:''}</figure>
+    </div>
+  </div></section>
+
   <section class="s tint wall bks"><div class="wrap">
     <div class="shead"><div><h2 class="h-l rv d1">${esc(bk.title)}</h2></div><a class="more rv" href="#books">View all ${ICON.arrow}</a></div>
     <div class="cflow rv"><button class="cf-btn cf-prev" aria-label="Previous book">←</button><div class="shelf" id="shelf">${(bk.sections[0]?.cards||[]).map(bookCard).join('')}</div><button class="cf-btn cf-next" aria-label="Next book">→</button><div class="cf-dots" id="cfDots"></div></div>
@@ -407,20 +426,6 @@ async function home(){
   <section class="s tint wall"><div class="wrap">
     <div class="shead"><div><h2 class="h-l rv d1">${esc(ww.sections[0]?.heading||'')}</h2></div><a class="more rv" href="#who-we-are">View all ${ICON.arrow}</a></div>
     <div class="people lead">${exec.map(personCard).join('')}</div>
-  </div></section>
-
-  <section class="s dark pod"><div class="wrap">
-    <div class="podgrid">
-      <div class="podcopy">
-        <div class="cospon rv"><span>Co-sponsored by</span><a href="https://enroutebooksandmedia.com/" target="_blank" rel="noopener"><img src="img/enroute-wordmark.webp" alt="En Route Books &amp; Media" width="800" height="166"></a><i></i><img class="sl" src="${HERO.sealSmall}" alt="International Catholic Jurists Forum"></div>
-        <h2 class="h-m rv d1">${esc(pcTitle.replace(/\s*\(as of[^)]*\)\s*$/,''))}</h2>
-        ${pcDesc?`<p class="rv d2">${pcDesc}</p>`:''}
-        ${pcBy?`<p class="by rv d2">${pcBy}</p>`:''}
-        <div class="rv d3" style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn gold" href="#podcast-series">All episodes ${ICON.arrow}</a></div>
-      </div>
-      <figure class="podvid rv d2">${feat?(CAN_EMBED?player(feat.id,feat.label):`<a class="vid" href="https://www.youtube.com/watch?v=${feat.id}" target="_blank" rel="noopener"><span class="pl"><i><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></span><span class="lab">Watch on YouTube</span></a>`):''}
-        ${feat?`<figcaption><b>${esc(feat.head)}</b> ${esc(feat.text)}</figcaption>`:''}</figure>
-    </div>
   </div></section>
 
   <section class="affil" aria-label="Partners and affiliations"><div class="wrap"><div class="grid">
