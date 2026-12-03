@@ -703,3 +703,22 @@ html.dv .dvrow{display:block}
 .pre{max-width:860px;margin:0 auto;padding:150px 24px 80px}.pre h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.1}.pre img{max-width:100%;height:auto}.pre nav ul{columns:2}
 .prose ul.hs-list{list-style:none;padding:0;margin:0 0 2em}.prose ul.hs-list>li{padding:18px 0;border-bottom:1px solid var(--line);margin:0}.prose ul.hs-list>li strong{color:var(--crimson);font-family:var(--lap);font-weight:400;letter-spacing:.08em}
 .prose ul.hs-list blockquote{margin:12px 0 2px;padding:2px 0 2px 18px;border-left:2px solid var(--gold);font-style:italic;color:var(--ink2,#3d3830)}
+
+/* Dec 3, 2026: larger header buttons; search shown on phones */
+.iconbtn{width:46px;height:46px;opacity:.85}
+.iconbtn svg{width:22px;height:22px;stroke-width:1.9}
+@media (max-width:520px){
+  #srchBtn{display:grid}
+  .iconbtn{width:42px;height:42px;flex:none}
+  .iconbtn svg{width:20px;height:20px}
+  .donbtn{padding:9px 9px;letter-spacing:.1em;margin-right:0}
+  .brand{gap:8px}
+}
+@media (max-width:400px){
+  .iconbtn{width:40px;height:40px}
+  .iconbtn svg{width:19px;height:19px}
+  .donbtn{padding:8px 7px;font-size:9px;letter-spacing:.06em}
+  .brand img{width:30px!important;height:30px!important}
+  .brand span{font-size:8.4px!important;letter-spacing:.05em!important}
+  .brand span b{font-size:9.8px!important;letter-spacing:.06em!important}
+}
