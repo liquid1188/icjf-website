@@ -1,6 +1,6 @@
 {
   "origin": "https://icjurist.org",
-  "base": "/icjf-website/",
+  "base": "/",
   "noindex": true,
   "redirects": {},
   "goatcounter": "",

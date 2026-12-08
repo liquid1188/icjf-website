@@ -12,8 +12,8 @@ backend:
     uploadMedia: "Upload {{path}}"
     deleteMedia: "Delete {{path}}"
 
-site_url: https://liquid1188.github.io/icjf-website/
-display_url: https://liquid1188.github.io/icjf-website/
+site_url: https://icjurist.org/
+display_url: https://icjurist.org/
 logo_url: ../img/icjf-seal.png
 media_folder: img/uploads
 public_folder: /img/uploads
