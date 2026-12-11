@@ -322,6 +322,6 @@ open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
 if NOINDEX:
     robots = 'User-agent: *\nDisallow: /\n'
 else:
-    robots = f'User-agent: *\nDisallow: /admin/\nDisallow: /data/\n\nSitemap: {ORIGIN}/sitemap.xml\n'
+    robots = f'User-agent: *\nDisallow: /admin/\n\nSitemap: {ORIGIN}/sitemap.xml\n'
 open('robots.txt', 'w').write(robots)
 print(f'built {len(written)} pages, {len(REDIRECTS)} redirects; noindex={NOINDEX}; base={BASE}')

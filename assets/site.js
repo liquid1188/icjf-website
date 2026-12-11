@@ -688,9 +688,11 @@ addEventListener('keydown',e=>{
 
 /* ---------- boot ---------- */
 (async()=>{
-  [IDX,HERO]=await Promise.all([get('data/index.json'),get('data/hero.json')]);
-  {const l=$('#ldSeal');if(l)l.src=HERO.sealSmall}
-  IDX.posts.forEach(p=>postBySlug[p.slug]=p);
-  buildChrome();fixLinks(document.body);route();
+  try{
+    [IDX,HERO]=await Promise.all([get('data/index.json'),get('data/hero.json')]);
+    {const l=$('#ldSeal');if(l)l.src=HERO.sealSmall}
+    IDX.posts.forEach(p=>postBySlug[p.slug]=p);
+    buildChrome();fixLinks(document.body);route();
+  }catch(e){console.error(e);document.documentElement.classList.remove('js');document.querySelector('header.top')?.classList.add('solid')} /* if the data can't load, show the page's built-in text instead of a spinner */
 })();
 })();
