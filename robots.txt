@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Disallow: /admin/
+Disallow: /data/
+
+Sitemap: https://icjurist.org/sitemap.xml
