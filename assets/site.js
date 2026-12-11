@@ -180,7 +180,7 @@ function cardHTML(c,i){
   return `<a class="tcard rv d${i%4}" href="${esc(c.href)}"${ext?' target="_blank" rel="noopener"':''} style="--r:${c.ratio?1/c.ratio:1.33}">${c.img?`<div class="im"><img src="${c.img}" alt=""></div>`:''}${ext?`<span class="ext">${ICON.ext}</span>`:''}<div class="tx"><h3>${esc(c.title)}</h3>${(c.sub||[]).map((s,j)=>`<span class="${j?'sub':'desc'}">${esc(s)}</span>`).join('')}</div></a>`;
 }
 function personCard(c,i){return `<a class="person rv d${i%4}" href="${esc(c.href)}"><div class="ph">${c.img?`<img src="${c.img}" alt="${esc(c.title)}" loading="lazy" decoding="async">`:''}</div><h3>${esc(c.title)}</h3>${(c.sub||[]).map(s=>`<div class="role">${esc(s)}</div>`).join('')}</a>`}
-function bookCard(c){const ext=/^https?:/.test(c.href);return `<a class="book" href="${esc(c.href)}"${ext?' target="_blank" rel="noopener"':''}><div class="cv"><img src="${c.img}" alt=""></div><h4>${esc(c.title)}</h4></a>`}
+function bookCard(c){const ext=/^https?:/.test(c.href);return `<a class="book" href="${esc(c.href)}"${ext?' target="_blank" rel="noopener"':''}><div class="cv"><img src="${c.img}" alt=""></div><h4>${c.sub&&c.sub[0]?`<small>${esc(c.sub[0])}</small>`:''}${esc(c.title)}</h4></a>`}
 let NEWSFALL=[],NEWSFALLi=0;
 function newsCard(p,th,cls=''){
   const t=th&&th[p.slug];
@@ -439,6 +439,7 @@ async function home(){
     <div class="grp rv d1"><h2>Affiliations</h2><div class="logos">
       <a class="er" href="https://enroutebooksandmedia.com/" target="_blank" rel="noopener"><img src="img/enroute-wordmark.webp" alt="En Route Books &amp; Media" width="800" height="166" loading="lazy"></a>
       <a class="ins" href="https://www.iurisnaturalis.com/" target="_blank" rel="noopener"><img src="img/iuris-naturalis-leaf.png" alt="" width="128" height="128" loading="lazy"><span>Iuris Naturalis Societas<small>International Society of Natural Law Scholars</small></span></a>
+      <a class="ins" href="https://www.catedraveritas.org/modules.php?mod=portal&amp;file=ver_grupo&amp;id=TVRFMU5nPT0=&amp;i=EN" target="_blank" rel="noopener"><span>Ius et Veritas<small>Research Center</small></span></a>
     </div></div>
   </div></div></section>`;
   enhance(V);

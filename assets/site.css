@@ -765,3 +765,7 @@ html.dv .dvrow{display:block}
 button.more{background:none;border:0;border-bottom:1px solid rgba(140,28,37,.3);padding:0 0 2px;cursor:pointer}
 .more.tolink{font-size:22px}
 
+@media (min-width:821px){header.top.solid .brand span{font-size:11.5px}header.top.solid .brand span b{font-size:13px}}
+.brand span,.brand span b{transition:font-size .4s var(--ease)}
+.book h4 small{display:block;font-style:italic;font-size:15px;color:var(--crimson);margin-bottom:2px}
+.grid-cards.cover .tcard .desc{font-family:var(--display);font-style:italic;color:var(--crimson);font-size:17px;line-height:1.3}

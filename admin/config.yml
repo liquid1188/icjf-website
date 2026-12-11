@@ -96,6 +96,7 @@ collections:
       - {name: authors, label: Authors or editors, widget: string, required: false}
       - {name: cover, label: Cover, widget: image}
       - {name: link, label: Where to buy, widget: string, required: false, hint: "Publisher or bookstore web address"}
+      - {name: note, label: Note, widget: string, required: false, hint: "Optional. A word or two shown with the title, for example: Forthcoming. Clear it once the book is out."}
       - {name: body, label: Description, widget: markdown, required: false, hint: "Optional. If filled in, the book gets its own page."}
 
   - name: people

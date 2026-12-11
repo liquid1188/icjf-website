@@ -192,7 +192,8 @@ def run():
                               'text': e.get('title', '') + ' ' + re.sub(r'<[^>]+>', ' ', body)})
             href = '#' + slug
         new.append({'href': href, 'img': img(e.get('cover')), 'title': e.get('title', ''),
-                    'sub': [], 'ratio': 0.777, 'cms': True})
+                    'sub': [str(e['note']).strip()] if str(e.get('note') or '').strip() else [],
+                    'ratio': 0.777, 'cms': True})
     books['sections'][0]['cards'] = new + cards
     save('data/p/books.json', books)
 

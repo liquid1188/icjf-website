@@ -1,7 +1,7 @@
 {
   "origin": "https://icjurist.org",
   "base": "/",
-  "noindex": true,
+  "noindex": false,
   "redirects": {},
   "goatcounter": "",
   "ga4": ""
