@@ -194,6 +194,8 @@ def run():
         new.append({'href': href, 'img': img(e.get('cover')), 'title': e.get('title', ''),
                     'sub': [str(e['note']).strip()] if str(e.get('note') or '').strip() else [],
                     'ratio': 0.777, 'cms': True})
+    # books with a note (e.g. Forthcoming) lead; otherwise newest-added order by file name is kept
+    new.sort(key=lambda c: 0 if c['sub'] else 1)
     books['sections'][0]['cards'] = new + cards
     save('data/p/books.json', books)
 
