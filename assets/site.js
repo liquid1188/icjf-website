@@ -433,8 +433,9 @@ async function home(){
   </div></section>
 
   <section class="affil" aria-label="Partners and affiliations"><div class="wrap"><div class="grid">
-    <div class="grp rv"><h2>Partner</h2><div class="logos">
+    <div class="grp rv"><h2>Partner${/[?&]preview=ecf\b/.test(location.search)?'s':''}</h2><div class="logos">
       <a class="pu" href="https://www.pontifex.university/" target="_blank" rel="noopener"><img src="img/pontifex-logo.png" alt="Pontifex University" width="640" height="262" loading="lazy"></a>
+      ${/[?&]preview=ecf\b/.test(location.search)?'<span class="ecf"><img src="img/ecf-logo.png" alt="Economic Catholic Front" width="728" height="334" loading="lazy"></span>':''}
     </div></div>
     <div class="grp rv d1"><h2>Affiliations</h2><div class="logos">
       <a class="er" href="https://enroutebooksandmedia.com/" target="_blank" rel="noopener"><img src="img/enroute-wordmark.webp" alt="En Route Books &amp; Media" width="800" height="166" loading="lazy"></a>
