@@ -138,8 +138,9 @@ def run():
     cards = [c for c in press['sections'][0]['cards'] if not c.get('cms')]
     new = []
     for e in sorted(read_entries('press'), key=lambda x: str(x.get('date') or ''), reverse=True):
+        summary = str(e.get('summary') or '').strip()
         new.append({'href': link(e.get('link')), 'img': img(e.get('image')), 'title': e.get('title', ''),
-                    'sub': [], 'ratio': 0.777, 'cms': True})
+                    'sub': [summary] if summary else [], 'ratio': 0.777, 'cms': True})
     press['sections'][0]['cards'] = new + cards
     save('data/p/press.json', press)
     if os.path.exists('data/p/media.json'):
