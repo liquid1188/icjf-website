@@ -204,6 +204,11 @@ for slug, meta in sorted(PAGES.items()):
                 href = c.get('href') or ''
                 href = (path_for(href[1:]) or './') if href.startswith('#') else href
                 sub = ''.join(f' <small>{esc(x)}</small>' for x in (c.get('sub') or []))
+                more = c.get('more') or {}
+                if more.get('href'):
+                    mh = more['href']
+                    mh = (path_for(mh[1:]) or './') if mh.startswith('#') else mh
+                    sub += f' <a href="{esc(mh)}">{esc(more.get("label"))}</a>'
                 items.append(f'<li><a href="{esc(href)}">{esc(c.get("title"))}</a>{sub}</li>')
             parts.append('<ul>' + ''.join(items) + '</ul>')
         body.append(clean_html(p.get('html', '')))

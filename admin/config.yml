@@ -59,6 +59,8 @@ collections:
       - {name: title, label: Title, widget: text, hint: "Name the ICJF person and their role, for example: ICJF Advisor Dr. Jane Doe Interviewed by EWTN on …"}
       - {name: summary, label: Short description, widget: text, required: false, hint: "Optional. One or two sentences shown under the title"}
       - {name: link, label: Link, widget: string, hint: "Full web address of the article, video, or page"}
+      - {name: second_link, label: Second link, widget: string, required: false, hint: "Optional. A related post or article shown at the bottom of the same square"}
+      - {name: second_link_label, label: Second link text, widget: string, required: false, hint: "Optional. For example: Read the review"}
       - {name: image, label: Picture, widget: image, hint: "A landscape picture works best"}
       - {name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", hint: "Newest items show first"}
 
